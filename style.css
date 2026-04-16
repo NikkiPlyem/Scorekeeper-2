@@ -1,0 +1,348 @@
+:root {
+  --confetti-gold: #c6a84a;
+  --confetti-gold-light: #dcc174;
+  --confetti-gold-deep: #9e8234;
+  --confetti-silver: #c5c2cf;
+  --confetti-silver-light: #e0dde8;
+  --confetti-silver-deep: #9d9aad;
+  --bg: linear-gradient(165deg, #f2f1f4 0%, #eceae8 45%, #ebe9ed 100%);
+  --tile-bg: linear-gradient(165deg, #d8d4df 0%, #c4bfcc 52%, #bab5c4 100%);
+  --tile-border: #b0abb8;
+  --text: #5d391a;
+  --text-soft: rgba(93, 57, 26, 0.62);
+  --heading: #5d391a;
+  --shadow: 0 12px 40px rgba(61, 48, 35, 0.08);
+  --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --sage: #758158;
+  --sage-hover: #616947;
+  --sage-glow: rgba(117, 129, 88, 0.38);
+  --radius-lg: 1.25rem;
+  --radius-btn: 0.875rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  background: #e2e0e4;
+  background-image: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+}
+
+#confetti-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -5vh;
+  border-radius: 2px;
+  opacity: 0.92;
+  animation-name: confetti-fall;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+.confetti-piece.confetti-gold {
+  box-shadow:
+    0 0 4px rgba(198, 168, 74, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.confetti-piece.confetti-silver {
+  box-shadow:
+    0 0 4px rgba(157, 154, 173, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), 115vh, 0) rotate(var(--spin, 360deg));
+    opacity: 0.35;
+  }
+}
+
+/* Minus button: grey confetti + skulls rise from bottom (same layer as confetti-backdrop) */
+.rise-piece {
+  position: absolute;
+  bottom: -8vh;
+  border-radius: 2px;
+  opacity: 0.94;
+  filter: grayscale(100%);
+  animation-name: rise-from-bottom;
+  animation-timing-function: cubic-bezier(0.28, 0.55, 0.42, 1);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+  box-shadow:
+    0 0 3px rgba(80, 80, 80, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.rise-skull {
+  position: absolute;
+  bottom: -10vh;
+  line-height: 1;
+  font-family: system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  filter: grayscale(100%);
+  color: #5a5a5a;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  user-select: none;
+  animation-name: rise-from-bottom;
+  animation-timing-function: cubic-bezier(0.28, 0.55, 0.42, 1);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes rise-from-bottom {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), -125vh, 0) rotate(var(--spin, 0deg));
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece {
+    animation: none;
+    opacity: 0;
+  }
+
+  .rise-piece,
+  .rise-skull {
+    animation: none;
+    opacity: 0;
+  }
+
+  .josie-mascot-svg.mascot-jump,
+  .pussy-cats-mascot-svg.mascot-jump {
+    animation: none;
+  }
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 44rem;
+  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.25rem;
+  row-gap: 1.5rem;
+  align-items: start;
+}
+
+.app h1 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--heading);
+  font-feature-settings: "kern" 1;
+}
+
+@media (max-width: 36rem) {
+  .app {
+    grid-template-columns: 1fr;
+    max-width: 24rem;
+  }
+}
+
+.team {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  justify-items: stretch;
+  align-items: center;
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem 1.5rem;
+  margin: 0;
+  box-shadow: var(--shadow), var(--shadow-inner);
+}
+
+.josie-stack,
+.pussy-cats-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.josie-stack {
+  align-items: flex-start;
+}
+
+.pussy-cats-stack {
+  align-items: flex-end;
+}
+
+.josie-stack .team,
+.pussy-cats-stack .team {
+  width: 100%;
+  align-self: stretch;
+}
+
+.josie-mascot-wrap,
+.pussy-cats-mascot-wrap {
+  width: clamp(5.5rem, 48%, 9.5rem);
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(61, 48, 35, 0.14));
+}
+
+.josie-mascot-wrap {
+  margin-left: -0.35rem;
+  margin-right: auto;
+  transform: translateX(-0.5rem) rotate(6deg);
+}
+
+.pussy-cats-mascot-wrap {
+  margin-right: -0.35rem;
+  margin-left: auto;
+  transform: translateX(0.5rem) rotate(-6deg);
+}
+
+.josie-mascot-svg,
+.pussy-cats-mascot-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Bounce with confetti (duration ~ confetti fall); transform only on img so wrap keeps tilt */
+@keyframes mascot-celebrate {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  6% {
+    transform: translateY(-18px);
+  }
+  12% {
+    transform: translateY(0);
+  }
+  18% {
+    transform: translateY(-14px);
+  }
+  24% {
+    transform: translateY(0);
+  }
+  32% {
+    transform: translateY(-16px);
+  }
+  40% {
+    transform: translateY(0);
+  }
+  48% {
+    transform: translateY(-10px);
+  }
+  56% {
+    transform: translateY(0);
+  }
+  66% {
+    transform: translateY(-12px);
+  }
+  76% {
+    transform: translateY(0);
+  }
+  86% {
+    transform: translateY(-6px);
+  }
+  94% {
+    transform: translateY(0);
+  }
+}
+
+.josie-mascot-svg.mascot-jump,
+.pussy-cats-mascot-svg.mascot-jump {
+  animation: mascot-celebrate 2.15s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+  transform-origin: 50% 88%;
+}
+
+.team h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.score {
+  grid-column: 1 / -1;
+  font-size: clamp(2.75rem, 8vw, 3.25rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin: 0.35rem 0 0.5rem;
+  letter-spacing: -0.02em;
+  color: var(--heading);
+}
+
+.team button {
+  min-height: 3rem;
+  padding: 0.6rem 1rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.12s ease,
+    box-shadow 0.2s ease;
+}
+
+.team .btn-inc,
+.team .btn-dec {
+  color: #fff;
+  background: linear-gradient(180deg, #8f9b72 0%, var(--sage) 100%);
+  box-shadow:
+    0 2px 0 rgba(55, 62, 40, 0.28),
+    0 6px 16px var(--sage-glow);
+}
+
+.team .btn-inc:hover,
+.team .btn-dec:hover {
+  background: linear-gradient(180deg, #7d875f 0%, var(--sage-hover) 100%);
+}
+
+.team button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.team .btn-inc:focus-visible,
+.team .btn-dec:focus-visible {
+  outline: 3px solid var(--sage-glow);
+  outline-offset: 3px;
+}

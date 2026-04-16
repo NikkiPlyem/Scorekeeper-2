@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="presentation">
+  <!-- Kawaii cheer cat: same style as pussycats-cheer-cat; left side, facing right; sage cheer top + sage bow; different pose -->
+  <g stroke="#5d391a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#e8c4a8" d="M26 134c-12 6-18 18-20 30 12-8 26-10 38-6l-18-24z"/>
+    <path fill="#c4bfcc" d="M50 116 L26 126 L22 148 L30 162 L86 160 L94 148 L90 126 L66 116 Z"/>
+    <path fill="#b0abb8" d="M52 122 L28 130 L26 146 L32 154 L84 152 L90 146 L88 130 L64 122 Z"/>
+    <path fill="#f0d9c4" d="M44 156 L38 184 L48 184 L52 158 Z"/>
+    <path fill="#f0d9c4" d="M72 158 L78 182 L88 182 L80 158 Z"/>
+    <ellipse cx="68" cy="104" rx="20" ry="24" fill="#f0d9c4"/>
+    <path fill="#758158" d="M52 84 L34 88 L28 118 L56 124 L72 112 L74 92 Z"/>
+    <path fill="#c4bfcc" stroke="none" d="M44 94 L38 92 L36 106 L50 108 Z"/>
+    <path fill="#f0d9c4" d="M38 76 L20 68 L16 80 L40 92 Z"/>
+    <path fill="#f0d9c4" d="M90 80 L114 86 L118 96 L88 90 Z"/>
+    <g stroke-width="1.8">
+      <circle cx="20" cy="88" r="9" fill="#d4cfe0"/>
+      <circle cx="14" cy="80" r="5" fill="#e8e2f0" stroke="none"/>
+      <circle cx="26" cy="80" r="5" fill="#e8e2f0" stroke="none"/>
+      <circle cx="18" cy="72" r="4" fill="#e8e2f0" stroke="none"/>
+      <circle cx="122" cy="56" r="10" fill="#c8e0c4"/>
+      <circle cx="128" cy="46" r="6" fill="#ddeedf" stroke="none"/>
+      <circle cx="116" cy="48" r="6" fill="#ddeedf" stroke="none"/>
+      <circle cx="120" cy="38" r="5" fill="#ddeedf" stroke="none"/>
+    </g>
+    <circle cx="70" cy="54" r="26" fill="#f0d9c4"/>
+    <path fill="#f0d9c4" d="M92 32 L104 52 L86 46 L92 32 Z"/>
+    <path fill="#f0d9c4" d="M50 30 L38 50 L54 44 L50 30 Z"/>
+    <path fill="#f5c4c8" stroke="none" d="M90 38 L94 48 L86 44 Z"/>
+    <path fill="#f5c4c8" stroke="none" d="M52 36 L48 46 L54 42 Z"/>
+    <path fill="#8faa8a" d="M70 18 L84 26 L80 32 L70 26 L60 32 L56 26 L70 18 L70 28 Z"/>
+    <g stroke="none">
+      <ellipse cx="58" cy="52" rx="8" ry="10" fill="#fff"/>
+      <ellipse cx="82" cy="52" rx="8" ry="10" fill="#fff"/>
+      <ellipse cx="59" cy="54" rx="4" ry="5" fill="#3d2918"/>
+      <ellipse cx="83" cy="54" rx="4" ry="5" fill="#3d2918"/>
+      <circle cx="61" cy="50" r="2" fill="#fff"/>
+      <circle cx="85" cy="50" r="2" fill="#fff"/>
+      <ellipse cx="52" cy="60" rx="5" ry="3" fill="#f5a9b8" opacity="0.55"/>
+      <ellipse cx="88" cy="60" rx="5" ry="3" fill="#f5a9b8" opacity="0.55"/>
+    </g>
+    <path fill="none" d="M64 64 Q58 70 52 66"/>
+    <path stroke-width="1.4" opacity="0.65" d="M98 52 h12 M98 58 h10"/>
+  </g>
+</svg>

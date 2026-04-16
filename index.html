@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battle of the Bands</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="confetti-backdrop" aria-hidden="true"></div>
+  <main class="app">
+    <h1>Battle of the Bands</h1>
+
+    <div class="josie-stack">
+      <section class="team" aria-labelledby="josie-heading">
+        <h2 id="josie-heading">Josie</h2>
+        <div class="score" id="scoreA">0</div>
+        <button type="button" class="btn-inc" onclick="increment('A')" aria-label="Add one to Josie">+</button>
+        <button type="button" class="btn-dec" onclick="decrement('A')" aria-label="Subtract one from Josie">-</button>
+      </section>
+      <div class="josie-mascot-wrap">
+        <img
+          class="josie-mascot-svg"
+          src="josie-cheer-cat.svg"
+          width="200"
+          height="200"
+          alt="Cheerleader cat with pom-poms cheering for Josie"
+          decoding="async"
+        >
+      </div>
+    </div>
+
+    <div class="pussy-cats-stack">
+      <section class="team" aria-labelledby="pussy-cats-heading">
+        <h2 id="pussy-cats-heading">The Pussy Cats</h2>
+        <div class="score" id="scoreB">0</div>
+        <button type="button" class="btn-inc" onclick="increment('B')" aria-label="Add one to The Pussy Cats">+</button>
+        <button type="button" class="btn-dec" onclick="decrement('B')" aria-label="Subtract one from The Pussy Cats">-</button>
+      </section>
+      <div class="pussy-cats-mascot-wrap">
+        <img
+          class="pussy-cats-mascot-svg"
+          src="pussycats-cheer-cat.svg"
+          width="200"
+          height="200"
+          alt="Cute cheerleader cat with pom-poms"
+          decoding="async"
+        >
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
